@@ -205,8 +205,7 @@ const PROSE_CLASSES = `prose prose-base sm:prose-lg prose-invert max-w-none
             [&_figure_img]:!h-auto [&_figure_img]:!max-w-full [&_figure_img]:!mb-0
             [&_figcaption]:!mt-3 [&_figcaption]:!mb-0 [&_figcaption]:!text-sm [&_figcaption]:!text-gray-400 [&_figcaption]:!italic [&_figcaption]:!leading-snug
             [&_.wp-caption-text]:!mt-3 [&_.wp-caption-text]:!mb-0 [&_.wp-caption-text]:!text-sm [&_.wp-caption-text]:!text-gray-400 [&_.wp-caption-text]:!italic [&_.wp-caption-text]:!leading-snug
-            [&_img]:!max-w-full [&_img]:!h-auto
-            [&_table]:w-full [&_table]:overflow-x-auto [&_table]:block`;
+            [&_img]:!max-w-full [&_img]:!h-auto`;
 
 const formatDate = (dateString: string): string => {
   if (!dateString) return "";
@@ -264,7 +263,10 @@ export default async function BlogPost({ params }: BlogPageProps) {
     addTargetBlankToExternalLinks(
       stripGalleryStyles(stripLeadingByline(contentWithoutGallery, post.data.author)),
     ),
-  );
+  )
+    // Wide tables scroll inside their own box instead of stretching the page.
+    .replace(/<table\b/g, '<div class="table-scroll"><table')
+    .replace(/<\/table>/g, "</table></div>");
   // Odd entries are gallery indexes, even entries the HTML between them.
   const contentParts = articleContent.split(new RegExp(GALLERY_MARKER_RE.source, "g"));
 

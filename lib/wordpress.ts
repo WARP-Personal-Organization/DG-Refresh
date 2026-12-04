@@ -823,6 +823,9 @@ export async function getPostSlugsForSitemap(
 // archive got "No Results Found" for almost anything, including columns
 // published the same day. WordPress already indexes the whole archive
 // (`?search=` reports 903 matches for "Boracay" alone); this just asks it.
+//
+// Throws when WordPress fails or times out. Returning [] here made a slow
+// origin look like "no results", and /api/search then cached that for minutes.
 export async function searchPosts(
   query: string,
   perPage = 10,
@@ -837,7 +840,7 @@ export async function searchPosts(
       _embed: 1,
     },
     300,
-  ).catch(() => [] as WPPost[]);
+  );
   return wpPosts.map(transformPost);
 }
 

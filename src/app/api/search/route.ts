@@ -25,7 +25,17 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const posts = await searchPosts(query, RESULTS);
+  let posts: Awaited<ReturnType<typeof searchPosts>>;
+  try {
+    posts = await searchPosts(query, RESULTS);
+  } catch (err) {
+    console.error("Search failed:", err);
+    // Never cached, so the next attempt goes back to WordPress.
+    return NextResponse.json(
+      { error: "Search unavailable", posts: [] },
+      { status: 502, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 
   return NextResponse.json(
     { posts, query },
