@@ -95,6 +95,51 @@ body {
   .prose h4 { font-size: 19px; }
 }
 
+/* Lists and tables in article bodies. Tailwind's reset removes bullets, numbers
+   and cell borders, so stories showed them as plain text. */
+.prose ul,
+.prose ol {
+  margin: 0 0 1.75rem;
+  padding-left: 1.5rem;
+}
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin-bottom: 0.5rem; }
+.prose li::marker { color: #fbd203; }
+.prose li > ul,
+.prose li > ol { margin: 0.5rem 0 0; }
+
+.prose .table-scroll {
+  overflow-x: auto;
+  margin-bottom: 1.75rem;
+}
+.prose table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.prose th,
+.prose td {
+  border: 1px solid #4b5563;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose thead th,
+.prose thead td {
+  background: #2a292a;
+  color: #fbd203;
+  font-weight: 700;
+}
+.prose td p,
+.prose th p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
 /* Override Facebook Page Plugin injected wrapper classes that clip the embed */
 ._1dro, ._2ph- {
   overflow: visible !important;

@@ -3,27 +3,15 @@ import Link from "next/link";
 import React from "react";
 import type { Post } from "../../../lib/wordpress";
 
-interface ContentShowcaseProps {
+interface InitiativeStoriesProps {
   initiativeStories: Post[];
   initiativeTitle: string;
-  nationStories: Post[];
-  nationTitle: string;
 }
 
-const StoryCard = ({
-  story,
-  hasTopBorder = false,
-}: {
-  story: Post;
-  hasTopBorder?: boolean;
-}) => (
+const StoryCard = ({ story }: { story: Post }) => (
   <article className="group">
     <Link href={`/blog/${story.uid}`} className="block">
-      <div
-        className={`h-full ${
-          hasTopBorder ? "border-t-4 border-accent pt-4" : ""
-        }`}
-      >
+      <div className="h-full">
         {story.data.featured_image?.url && (
           <div className="relative aspect-video mb-4 overflow-hidden">
             <Image
@@ -48,14 +36,11 @@ const StoryCard = ({
   </article>
 );
 
-const ContentShowcaseSection: React.FC<ContentShowcaseProps> = ({
+const InitiativeStories: React.FC<InitiativeStoriesProps> = ({
   initiativeStories,
   initiativeTitle,
-  nationStories,
-  nationTitle,
 }) => {
   const initiativeItems = initiativeStories.slice(0, 3);
-  const nationItems = nationStories.slice(0, 3);
 
   return (
     <section className="bg-background py-12">
@@ -83,37 +68,9 @@ const ContentShowcaseSection: React.FC<ContentShowcaseProps> = ({
             ))}
           </div>
         )}
-
-        {/* === NATION STORIES ROW === */}
-        {nationItems.length > 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 pt-12 border-t border-default">
-            <div className="lg:pr-8">
-              <div className="mb-4 pb-3 border-b-2 border-[#fbd203]">
-                <h2 className="text-4xl font-playfair font-bold text-[#fbd203] uppercase tracking-widest">
-                  {nationTitle}
-                </h2>
-              </div>
-              <p className="text-gray-300 mb-4 font-sans">
-                Gain access to exclusive coverage and analysis of national
-                developments.
-              </p>
-              <Link
-                href={`/${nationTitle.toLowerCase()}`}
-                className="text-accent font-semibold font-sans hover:underline transition-colors duration-200"
-              >
-                Explore national news
-              </Link>
-            </div>
-            {nationItems.map((story) => (
-              <div key={story.id} className="lg:col-span-1">
-                <StoryCard story={story} hasTopBorder={true} />
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );
 };
 
-export default ContentShowcaseSection;
+export default InitiativeStories;

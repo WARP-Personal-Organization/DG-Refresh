@@ -4,7 +4,7 @@ export const revalidate = 300;
 import Header from "@/components/Header";
 import EditorialCartoonOpinion from "@/components/HomePageLayouts/EditorialCartoonOpinion";
 import FeaturesStories from "@/components/HomePageLayouts/FeaturesStories";
-import InitiativeAndNationStories from "@/components/HomePageLayouts/InitiativeAndNationStories";
+import InitiativeStories from "@/components/HomePageLayouts/InitiativeStories";
 import LocalStories from "@/components/HomePageLayouts/LocalStories";
 import NegrosAndSportsStories from "@/components/HomePageLayouts/NegrosAndSports";
 import TopStories from "@/components/HomePageLayouts/TopStories";
@@ -70,11 +70,11 @@ export default async function Home() {
       [
         () => getAllPosts(20),
         () => getBannerNewsBySubcategory(30), // banner news grouped by subcategory
-        // 16, not 6: this pool now feeds three places — one post in MainContent,
-        // four in Top Stories, and four in the LOCAL section below.
-        () => getPostsByCategorySlugs(["local", "local-news", "iloilo", "western-visayas"], 16),
-        () => getPostsByCategorySlugs(["negros", "negros-news", "bacolod"], 5),
-        () => getPostsByCategorySlugs(["sports"], 8),
+        // 20: this pool feeds MainContent, Top Stories (four), and the LOCAL
+        // section below, which pages through the rest four at a time.
+        () => getPostsByCategorySlugs(["local", "local-news", "iloilo", "western-visayas"], 20),
+        () => getPostsByCategorySlugs(["negros", "negros-news", "bacolod"], 12),
+        () => getPostsByCategorySlugs(["sports"], 12),
         // 20, not 10: the Features grid pages through the tail of this pool
         // now rather than truncating it at six.
         () =>
@@ -86,7 +86,8 @@ export default async function Home() {
         // (id 175, 165 posts). The plural is this app's route name and matches
         // nothing in WordPress, so this section came back empty.
         () => getPostsByCategorySlugs(["initiative"], 5),
-        () => getPostsByCategorySlugs(["national", "national-news"], 5),
+        // "nation" is the WordPress slug; "national"/"national-news" match nothing.
+        () => getPostsByCategorySlugs(["nation"], 9),
         () => getPostsByCategorySlugs(["editorial", "the-dg-view"], 8),
         // 21, not 9: the Opinion rail now pages through these in place rather
         // than truncating at four and linking to /opinion, so a deeper pool
@@ -196,9 +197,10 @@ export default async function Home() {
     // The LOCAL section takes what Top Stories didn't, so the two rails don't
     // show the same four stories. TopStories renders 4.
     const topStoriesIds = new Set(topStoriesPool.slice(0, 4).map((p) => p.id));
-    const localStoriesData = localPicks.filter(
-      (p) => !usedIds.has(p.id) && !topStoriesIds.has(p.id),
-    );
+    // Capped at three pages: past that, only old pinned banner stories remain.
+    const localStoriesData = localPicks
+      .filter((p) => !usedIds.has(p.id) && !topStoriesIds.has(p.id))
+      .slice(0, 12);
 
     return (
       <div className="bg-[#1b1a1b] min-h-screen text-white">
@@ -228,17 +230,15 @@ export default async function Home() {
         <LocalStories title={"LOCAL"} stories={localStoriesData} />
         <LocalStories title={"NEGROS"} stories={negrosPicks} />
         <NegrosAndSportsStories
-          sportsTitle={"Banner News"}
           sportsStories={sportsPicks}
+          nationStories={nationalPicks}
           supplement={supplement}
           supplementEditions={supplementEditions}
         />
         <FeaturesStories title={"FEATURES"} stories={featuredPicksAsCategory} />
-        <InitiativeAndNationStories
+        <InitiativeStories
           initiativeTitle={"INITIATIVES"}
           initiativeStories={initiativesPicks}
-          nationTitle={"NATION"}
-          nationStories={nationalPicks}
         />
         <EditorialCartoonOpinion
           editorialPosts={editorialPicks}

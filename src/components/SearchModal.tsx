@@ -3,7 +3,7 @@
 
 import { ArrowRight, Calendar, Clock, Search, Tag, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Post } from "../../lib/wordpress";
 
 interface SearchModalProps {
@@ -43,8 +43,17 @@ const matchedFieldsFor = (post: Post, query: string): string[] => {
 
 const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
-  const [isPending, startTransition] = useTransition();
+  // The last search that finished, and which query it was for. Anything typed
+  // since then is still loading, so "No Results" only shows for a real answer.
+  const [finished, setFinished] = useState<{
+    query: string;
+    results: SearchResult[];
+    failed: boolean;
+  } | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const trimmedQuery = query.trim();
+  const isLoading = finished?.query !== trimmedQuery;
+  const results = finished?.results ?? [];
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const onCloseRef = useRef(onClose);
@@ -91,18 +100,14 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
   // Results Found" for nearly everything — including columns published that
   // same morning.
   useEffect(() => {
-    const trimmed = query.trim();
-    if (trimmed.length < 2) {
-      setResults([]);
-      return;
-    }
+    if (trimmedQuery.length < 2) return;
 
     let cancelled = false;
     const controller = new AbortController();
 
     const timeoutId = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, {
+        const res = await fetch(`/api/search?q=${encodeURIComponent(trimmedQuery)}`, {
           signal: controller.signal,
         });
         if (!res.ok) throw new Error(String(res.status));
@@ -113,13 +118,14 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
           // WordPress returns these in relevance order; keep that order rather
           // than re-ranking client-side on a partial view of the archive.
           relevanceScore: data.posts.length - i,
-          matchedFields: matchedFieldsFor(post, trimmed),
+          matchedFields: matchedFieldsFor(post, trimmedQuery),
         }));
-        startTransition(() => setResults(scored));
+        setFinished({ query: trimmedQuery, results: scored, failed: false });
       } catch {
-        // Aborted by a newer keystroke, or the origin is unreachable — leave
-        // the previous results rather than flashing an error at the reader.
-        if (!cancelled) startTransition(() => setResults([]));
+        // `cancelled` means a newer keystroke aborted this one; ignore it.
+        if (!cancelled) {
+          setFinished({ query: trimmedQuery, results: [], failed: true });
+        }
       }
     }, 300);
 
@@ -128,7 +134,12 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
       controller.abort();
       clearTimeout(timeoutId);
     };
-  }, [query]);
+  }, [trimmedQuery, attempt]);
+
+  const retry = () => {
+    setFinished(null);
+    setAttempt((n) => n + 1);
+  };
 
   const saveSearch = (searchQuery: string) => {
     if (!searchQuery.trim()) return;
@@ -192,7 +203,7 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
           </div>
 
           <div className="max-h-96 overflow-y-auto">
-            {!query.trim() ? (
+            {trimmedQuery.length < 2 ? (
               <div className="p-6">
                 {recentSearches.length > 0 ? (
                   <div>
@@ -239,11 +250,27 @@ const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
                   </div>
                 )}
               </div>
-            ) : isPending ? (
-              <div className="p-6">
-                <div className="flex items-center justify-center py-12">
+            ) : isLoading ? (
+              <div className="p-6" role="status">
+                <div className="flex flex-col items-center justify-center gap-4 py-12">
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#fcee16]"></div>
+                  <p className="text-sm text-gray-400 font-open-sans">
+                    Searching for &quot;{trimmedQuery}&quot;…
+                  </p>
                 </div>
+              </div>
+            ) : finished?.failed ? (
+              <div className="p-6 text-center py-12">
+                <h3 className="text-lg font-semibold text-gray-400 mb-2 font-roboto">
+                  Search is taking too long
+                </h3>
+                <button
+                  type="button"
+                  onClick={retry}
+                  className="mt-2 rounded-lg bg-[#fcee16] px-5 py-2 text-sm font-semibold text-black"
+                >
+                  Try again
+                </button>
               </div>
             ) : results.length > 0 ? (
               <div className="p-6">

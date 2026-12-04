@@ -9,3 +9,9 @@ export function chunk<T>(items: T[], size: number): T[][] {
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
   return out;
 }
+
+// Pages for a homepage section. A short last page is dropped (unless it is the
+// only one) so paging never lands on a half-empty row.
+export function fullPages<T>(items: T[], size: number): T[][] {
+  return chunk(items, size).filter((page, i) => i === 0 || page.length === size);
+}
