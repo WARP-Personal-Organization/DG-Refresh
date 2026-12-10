@@ -73,6 +73,15 @@ const navigationData = [
     href: "/Policies",
     categoryKeywords: ["polic"],
     megaMenu: false,
+    // Anchors match the policy ids in src/app/Policies/page.tsx.
+    dropdown: [
+      { name: "CORRECTIONS POLICY", href: "/Policies#corrections" },
+      { name: "FACT-CHECKING POLICY", href: "/Policies#fact-checking" },
+      { name: "AI POLICY", href: "/Policies#ai-policy" },
+      { name: "JOURNALIST SAFETY", href: "/Policies#journalist-safety" },
+      { name: "CONTRIBUTOR IDENTITY", href: "/Policies#contributor-identity" },
+      { name: "MUNI NETWORK PRINCIPLES", href: "/Policies#muni-network" },
+    ],
   },
   {
     name: "Others",
