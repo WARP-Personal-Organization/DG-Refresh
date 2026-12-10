@@ -470,6 +470,29 @@ function useActiveSection(ids: string[]) {
 export default function PoliciesPage() {
   const policyIds = policies.map((p) => p.id);
   const activeSection = useActiveSection(policyIds);
+  const navRef = useRef<HTMLElement>(null);
+
+  // Arriving from a link like /Policies#muni-network (e.g. the nav dropdown):
+  // the client-side navigation lands at the top, so jump to the section once
+  // the page has laid out.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 50);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  // Keep the active tab visible in the horizontally scrolling tab strip, so
+  // the last tabs aren't stuck off-screen on narrower windows.
+  useEffect(() => {
+    const nav = navRef.current;
+    const tab = nav?.querySelector<HTMLElement>(`a[href="#${activeSection}"]`);
+    if (!nav || !tab) return;
+    const left = tab.offsetLeft - nav.offsetLeft;
+    if (left < nav.scrollLeft || left + tab.offsetWidth > nav.scrollLeft + nav.clientWidth) {
+      nav.scrollTo({ left: left - 16, behavior: "smooth" });
+    }
+  }, [activeSection]);
 
   // Crosshatch grid pattern as inline SVG data-URI for hero
   const gridPattern = `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fbd203' stroke-width='0.4' stroke-opacity='0.07'%3E%3Cpath d='M0 0 L40 40 M40 0 L0 40'/%3E%3Crect x='0' y='0' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E")`;
@@ -580,6 +603,7 @@ export default function PoliciesPage() {
         <div className="sticky top-0 z-30 bg-[#0e0d0e]/96 backdrop-blur border-b border-accent/15">
           <div className="max-w-7xl mx-auto px-4 lg:px-10">
             <nav
+              ref={navRef}
               className="flex gap-0 overflow-x-auto scrollbar-none"
               aria-label="Policy navigation"
             >
@@ -589,7 +613,7 @@ export default function PoliciesPage() {
                   <a
                     key={policy.id}
                     href={`#${policy.id}`}
-                    className={`nav-tab flex items-center gap-3 px-4 lg:px-5 py-4 border-l-[3px] border-transparent flex-shrink-0 group ${
+                    className={`nav-tab flex items-center gap-2.5 px-3 xl:px-4 py-4 border-l-[3px] border-transparent flex-shrink-0 group ${
                       isActive ? "is-active" : ""
                     }`}
                   >
