@@ -38,6 +38,12 @@ const IconContributor = ({ className = "w-6 h-6" }: { className?: string }) => (
   </svg>
 );
 
+const IconNetwork = ({ className = "w-6 h-6" }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className={className}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+  </svg>
+);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Policy data
 // ─────────────────────────────────────────────────────────────────────────────
@@ -298,6 +304,85 @@ const policies: Policy[] = [
       {
         heading: "Contact Us",
         body: "For questions about contributing to Daily Guardian or this policy, please contact our editorial team at editorial@dailyguardian.com.ph.",
+      },
+    ],
+  },
+  {
+    id: "muni-network",
+    Icon: IconNetwork,
+    label: "Muni Network",
+    descriptor: "Principles of Collaboration",
+    title: "MUNI NETWORK PRINCIPLES OF COLLABORATION",
+    sections: [
+      {
+        heading: null,
+        body: "Daily Guardian is a signatory to the Muni Network Principles of Collaboration, dated December 10, 2026.",
+      },
+      {
+        heading: "Who We Are",
+        body: "The Muni Network is a federation of journalists, newsrooms, and stakeholders who believe in the importance of a free and independent media that plays a critical role in the preservation of democracy. We work in the interest of the public good and uphold the values of justice, equity, transparency, and the primacy of humans over technology.",
+      },
+      {
+        heading: null,
+        body: "Our mission is to protect independent journalism as a public good, to keep facts within the reach of our communities, serve the public, and defend the journalists, newsrooms, and stakeholders that uphold this mission.",
+      },
+      {
+        heading: "Information Integrity",
+        body: "We commit to protect information integrity and create spaces where verifiable facts thrive.",
+        bullets: [
+          "We uphold transparency and accountability to our audiences and communities with a commitment to disclose conflicts of interest.",
+          "We respect and protect original content, recognizing the work, resources and editorial effort behind every report.",
+          "We commit to ensure that original work is credited, cited, and attributed when it is shared and referenced and that its use respects the rights and interests of the copyright owner.",
+          "We adhere to an open and honest corrections policy.",
+        ],
+      },
+      {
+        heading: "Freedom to Communicate",
+        body: "We advocate for public spheres that serve as alternatives to monopolistic platform algorithms and monetized surveillance. We agree to promote safe digital conversation spaces that connect journalism and factual information with community action. Consistent with the principles from the Matrix Protocol Manifesto we believe that:",
+        bullets: [
+          "People should have full control over their own communication.",
+          "People should not be locked into a centralized communication silo, but instead be free to pick who they choose to host their communication without limiting who they can reach.",
+          "The ability to converse securely, freely, and privately is a basic human right.",
+          "Communication should be available to everyone as a free and open, unencumbered, standard and global network.",
+        ],
+      },
+      {
+        heading: null,
+        body: "We commit not to use user data, attention, or social graphs for manipulative purposes.",
+      },
+      {
+        heading: "Independence & Data Sovereignty",
+        body: "We believe that keeping independent public interest media resilient and sustainable while preserving and protecting their editorial independence is a critical requirement for a healthy, robust information ecosystem and democracy. To this end, we agree to collaborate on technologies that enable independent media to:",
+        bullets: [
+          "Retain full data sovereignty, allowing organizations to retain complete control over audience data, digital assets, and communication channels without platform lock-in;",
+          "Leverage proprietary data and topic expertise securely, utilizing decentralized data architectures that empower newsrooms and partners to anchor generative AI strictly on facts while maintaining independent stewardship of their information assets;",
+          "Achieve impact through a decentralized but federated approach to information recirculation, community engagement, and audience growth;",
+          "Develop monetization models built on trust and transparency.",
+        ],
+      },
+      {
+        heading: "On the Use of AI",
+        body: "We commit to human-centered editorial governance and transparency on the use of artificial intelligence.",
+        bullets: [
+          "All AI-assisted tools, datasets, and workflows must operate under safe and strict human supervision, ensuring that technology supports rather than supersedes human critical thinking and responsibility.",
+          "We commit to full transparency by clearly disclosing AI assistance or generation in any public-facing content, upholding accountability, and safeguarding source confidentiality and data integrity.",
+          "We will be vigilant and commit to calling out abusive, exploitative, unfair, unethical, and unjust terms of service and platform policies that undermine press freedom, editorial independence, information integrity, and the rights of users, journalists, and the communities we serve.",
+        ],
+      },
+      {
+        heading: "Signatories",
+        bullets: [
+          "Daily Guardian (Philippines)",
+          "Kiripost (Cambodia)",
+          "Katadata (Indonesia)",
+          "MindaNews (Philippines)",
+          "Mizzima (Myanmar)",
+          "Mountain Beacon (Philippines)",
+          "Palawan News (Philippines)",
+          "Rappler (Philippines)",
+          "SunStar Cebu (Philippines)",
+          "Tempo (Indonesia)",
+        ],
       },
     ],
   },
