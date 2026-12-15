@@ -309,8 +309,9 @@ export const ARTICLES: DriveArticle[] = [
       "full panoramic sunroof for ₱1.4 million. Is the",
       "2026 MG HS Hybrid Plus the crossover to beat?",
     ],
-    // Clean studio shot from MG; the thumbnail is the YouTube one, with title art.
-    image: "/dg-drive/mg-hs/hero-grey.jpg",
+    // The YouTube thumbnail, title art included, until a clean version (no
+    // text, like Episode 1's photo-best-in-class-clean.jpg) is supplied.
+    image: "/dg-drive/mg-hs/thumb-best-value-suv.jpg",
     thumb: "/dg-drive/mg-hs/thumb-best-value-suv.jpg",
     href: "/dg-drive/mg-hs-hybrid-plus",
     name: "2026 MG HS Hybrid Plus",
