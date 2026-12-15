@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
-  const title = `${titleCase(article.title)} ${article.subtitle.replace("ISUZU", "Isuzu")}`;
+  const title = `${titleCase(article.title)} ${article.name}`;
   return {
     title: `${title} | DG Drive`,
     description: article.dek,
@@ -450,10 +450,10 @@ export default async function DGDriveArticlePage({ params }: Props) {
 
               <div className="border-[3px] border-black bg-white p-5">
                 <p className="inline-block bg-black px-3 py-1 text-[13px] font-semibold text-white">
-                  {SPOTLIGHT.name}
+                  {article.name}
                 </p>
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-[14px] italic">
-                  {SPOTLIGHT.features.map((f) => (
+                  {article.keyFacts.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>

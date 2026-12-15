@@ -45,6 +45,10 @@ export type DriveArticle = {
   /** Image used on the faded preview cards. */
   thumb: string;
   href: string;
+  /** The car under review, in normal case (used in page titles). */
+  name: string;
+  /** Quick facts shown in the article sidebar. */
+  keyFacts: string[];
   /** Article page fields (placeholder until real content arrives). */
   category: string;
   author: string;
@@ -175,6 +179,88 @@ const BEST_IN_CLASS_BODY: ArticleBlock[] = [
   },
 ];
 
+/** Episode 2 copy, as supplied by the DG Drive team. */
+const MG_HS_BODY: ArticleBlock[] = [
+  {
+    type: "p",
+    text: "This review actually carries a bit more weight — our executive content producer, Dyl, is currently on the fence about purchasing one. So, depending on how this goes, we might just end up closing a deal for MG! A huge shoutout to our friends at MG Grand Canyon Iloilo for loaning us this test unit.",
+  },
+  { type: "h2", text: "Exterior Design & Visual Appeal" },
+  {
+    type: "p",
+    text: "Starting with the aesthetics, the Lunar Gray paint finish looks fantastic, though buyers can also choose from Black Pearl, White, or a stunning Diamond Red. The overall compact crossover silhouette yields a sporty vibe right out of the gate.",
+  },
+  {
+    type: "p",
+    text: "Where the design really shines is along the side profile. It sports a set of all-black wheels. If you pair those blacked-out rims with the Black Pearl paint option, you get a remarkably sleek, stealthy look. Moving to the rear, the full-width light bar provides great visual flair—a popular modern design trend—and the bodywork retains subtle “Brit Dynamic” badging to pay homage to MG’s British lineage. The rear end is capped off with a convenient power tailgate.",
+  },
+  { type: "h2", text: "Interior Comfort, Cabin Space, and Practicality" },
+  {
+    type: "p",
+    text: "Step inside, and you’ll find a cabin outfitted with plush, soft leather seats. One standout comfort feature is the “welcome” seat function. When you start the engine, the driver’s seat automatically slides forward into your preset driving position; shut the car off and open the door, and it glides back to let you get out easily. For those of us with questionable knees, that extra breathing room during entry and exit is an absolute blessing!",
+  },
+  {
+    type: "p",
+    text: "Cabin space is generous. Up front, driver legroom is plentiful—offering noticeably more lateral knee space and freedom of movement than something like a Mazda CX-9 console setup. Rear passengers enjoy ample legroom and headroom, excellent thigh support, and crucial rear air conditioning vents—a must-have for the hot Philippine climate.",
+  },
+  {
+    type: "p",
+    text: "As a five-seater without a cramped third row, cargo capacity is substantial. There is plenty of space in the back for family duties, whether hauling school bags, water bottles, and spare clothes, or gearing up for a weekend trip. For those who prioritize drink storage, the cabin features two cup holders in the front center console and two more in the fold-down rear armrest.",
+  },
+  {
+    type: "p",
+    text: "Though we did like the interior, some of its ergonomics are a bit of a mixed bag. I first noticed the front cup holders are positioned forward under the central headunit, while the wireless charging pad sits right next to the center console. Placing tall cups in the holders can cause them to bump up against the display screen. The cabin also uses a fair amount of high-gloss piano black trim, which comes down to personal taste—some may love the sleek look, while others may find it prone to smudges.",
+  },
+  { type: "h2", text: "Infotainment & Technology" },
+  {
+    type: "p",
+    text: "Dominating the dashboard is a wide dual LED display housing both the digital instrument cluster and the central infotainment system. While it looks ultra-modern, the digital setup comes with a learning curve.",
+  },
+  {
+    type: "list",
+    items: [
+      { label: "Touchscreen Usability", text: "Because tactile physical buttons are largely absent, adjusting basic controls like the climate control system requires navigating screen menus. Since the touchscreen lacks haptic feedback and can feel slightly hesitant to inputs, operating it on the move can be distracting." },
+      { label: "System Settings", text: "Safety systems like the speed limit warning chime reset to ‘on’ every time you restart the car, forcing you to dive back into the screen menus to disable it for every drive." },
+      { label: "Connectivity & Comfort Tech", text: "Apple CarPlay and Android Auto are available, though they require a wired USB connection rather than operating wirelessly. The climate control system felt a bit subpar during our hottest test drives. The large panoramic sunroof uses a light fabric shade, allowing heat to filter in under intense sunlight. Interestingly, the car comes equipped with front heated seats—a feature better suited for colder climates than the tropical Philippines, but a premium inclusion nonetheless." },
+    ],
+  },
+  { type: "h2", text: "Performance, Handling, and Driving Experience" },
+  {
+    type: "p",
+    text: "Underneath, the HS Hybrid Plus pairs a standard internal combustion engine with an electric motor. The hybrid powertrain seamlessly blends both power sources to optimize performance, range, and fuel economy—with MG claiming an impressive fuel efficiency figure of up to 21 km/L.",
+  },
+  {
+    type: "list",
+    items: [
+      { label: "Startup & EV Mode", text: "Upon pressing the start button, the cabin remains dead silent as the vehicle boots up silently in EV mode. Operating in electric mode delivers instant throttle response and effortless power delivery, making highway overtaking and quick city maneuvers a breeze. When needed, the combustion engine engages smoothly to power the car or recharge the battery pack." },
+      { label: "Driving Dynamics", text: "Drive modes allow you to tailor the experience. Engaging Sport mode sharpens both throttle sensitivity and steering weight, giving this crossover a surprisingly punchy and engaging feel during spirited driving. The flat-bottom steering wheel reinforces that sporty ambiance, offering good feedback and allowing for a tight turning radius through quick corners." },
+      { label: "Ride Quality & Safety Systems", text: "Ride comfort is well-tuned. The suspension and plush seating work together to absorb road surface imperfections and minor potholes effectively. On the safety front, driver-assistance features like Autonomous Emergency Braking (Brake Assist) are active, though we found the system’s warning triggers to be a bit over-sensitive during casual traffic conditions." },
+    ],
+  },
+  { type: "h2", text: "Strengths & Weaknesses" },
+  {
+    type: "proscons",
+    pros: [
+      "Unbeatable Price Value: At ₱1.4 million, it offers an incredible package of technology, hybrid efficiency, and features like a full panoramic sunroof.",
+      "Punchy Hybrid Power: Instantaneous electric torque makes daily acceleration and passing effortless.",
+      "Driver Convenience: The sliding “welcome” driver’s seat makes getting in and out effortless.",
+      "Spacious Cabin: Ample legroom up front and in the rear, paired with generous cargo capacity.",
+      "Aggressive Styling: Sleek proportions, sporty rear lighting, and attractive dark exterior accents.",
+    ],
+    cons: [
+      "Touchscreen Ergonomics: Lack of physical HVAC controls and haptic feedback makes operating features on the fly somewhat clunky.",
+      "Default Setting Memory: Speed limit alerts and select driver aids don’t retain preferred settings after engine power-down.",
+      "Cup Holder Location: Tall drink containers can interfere with the central display screen.",
+      "Air Conditioning Performance: The AC system can struggle slightly under harsh direct sunlight.",
+    ],
+  },
+  { type: "h2", text: "Final Verdict" },
+  {
+    type: "p",
+    text: "The 2026 MG HS Hybrid Plus makes a compelling case for itself in the growing crossover market. Priced competitively at ₱1.4 million, it delivers stylish design, punchy hybrid performance, impressive efficiency claims, and high-end features that are rarely seen at this price point.",
+  },
+];
+
 export const ARTICLES: DriveArticle[] = [
   {
     id: "best-in-class",
@@ -188,6 +274,8 @@ export const ARTICLES: DriveArticle[] = [
     image: "/dg-drive/photo-best-in-class-clean.jpg",
     thumb: "/dg-drive/thumb-best-in-class.jpg",
     href: "/dg-drive/best-in-class",
+    name: SPOTLIGHT.name,
+    keyFacts: SPOTLIGHT.features,
     category: "Review",
     author: "DG Drive Team",
     date: "November 17, 2026",
@@ -195,6 +283,35 @@ export const ARTICLES: DriveArticle[] = [
     dek: "Witness a vehicle built to adapt to different conditions. See why the sleek new 2026 MU-X is the modern car for modern days",
     body: BEST_IN_CLASS_BODY,
     video: "https://youtu.be/p8OnXcHF3Mk",
+  },
+  {
+    id: "mg-hs-hybrid-plus",
+    // Working title: no headline was supplied with the copy.
+    title: "HYBRID FOR LESS?",
+    subtitle: "2026 MG HS HYBRID PLUS",
+    descriptionLines: [
+      "Punchy hybrid power, a roomy cabin and a",
+      "full panoramic sunroof for ₱1.4 million. Is the",
+      "2026 MG HS Hybrid Plus the crossover to beat?",
+    ],
+    // Placeholder art until the episode's photos arrive. Same file for both
+    // keeps it from being cropped like a clean photo.
+    image: "/dg-drive/Iloilo_Diversion_Road_Light_Trails.png",
+    thumb: "/dg-drive/Iloilo_Diversion_Road_Light_Trails.png",
+    href: "/dg-drive/mg-hs-hybrid-plus",
+    name: "2026 MG HS Hybrid Plus",
+    keyFacts: [
+      "Gas engine paired with an electric motor",
+      "Up to 21 km/L (MG claim)",
+      "5 seats, power tailgate, panoramic sunroof",
+      "₱1.4 million",
+    ],
+    category: "Review",
+    author: "DG Drive Team",
+    date: "December 15, 2026",
+    readTime: "5 min read",
+    dek: "Stylish design, punchy hybrid performance and high-end features rarely seen at ₱1.4 million. We put the 2026 MG HS Hybrid Plus to the test.",
+    body: MG_HS_BODY,
   },
 ];
 
@@ -250,22 +367,7 @@ export type CarouselItem = Pick<
  * page with a blurred photo and a "Coming Soon" badge, and link nowhere.
  * Move an entry into ARTICLES (with its full fields) once it is released.
  */
-export const COMING_SOON: CarouselItem[] = [
-  {
-    id: "coming-soon-ep-2",
-    title: "COMING SOON",
-    subtitle: "DG DRIVE EPISODE 2",
-    descriptionLines: [
-      "A new DG Drive episode is on the way.",
-      "Stay tuned and follow DG Drive so you",
-      "don’t miss the release.",
-    ],
-    image: "/dg-drive/mux/rear-three-quarter.jpg",
-    thumb: "/dg-drive/mux/rear-three-quarter.jpg",
-    href: "",
-    comingSoon: true,
-  },
-];
+export const COMING_SOON: CarouselItem[] = [];
 
 /** Released articles first, then the coming-soon teasers. */
 export const CAROUSEL_ITEMS: CarouselItem[] = [...ARTICLES, ...COMING_SOON];
