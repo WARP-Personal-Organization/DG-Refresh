@@ -198,7 +198,10 @@ export function BrowseCarouselDesktop() {
         const offset = offsets[i];
         const slot = SLOTS[offset];
         const soon = !!article.comingSoon;
-        const thumbOnly = !soon && !hasCleanPhoto(article);
+        const thumbOnly = !soon && !article.slide && !hasCleanPhoto(article);
+        // Photo shown when the card is in the main slot: a purpose-made slide,
+        // else the clean photo (thumbnail-only cards use the inset instead).
+        const mainPhoto = article.slide ?? (hasCleanPhoto(article) ? article.image : null);
         const jumped = Math.abs(offset - prevOffsets.current[i]) > 1;
         const isMain = offset === 0;
         const visible = offset >= -1 && offset <= 2;
@@ -284,9 +287,9 @@ export function BrowseCarouselDesktop() {
                 />
               </div>
             )}
-            {article.image !== article.thumb && (
+            {!soon && mainPhoto && (
               <Image
-                src={article.image}
+                src={mainPhoto}
                 alt={isMain ? article.title : ""}
                 fill
                 sizes="(min-width: 1024px) 66vw, 100vw"

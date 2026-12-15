@@ -44,6 +44,12 @@ export type DriveArticle = {
   image: string;
   /** Image used on the faded preview cards. */
   thumb: string;
+  /**
+   * Wide (2.5:1) image for the main Browse carousel card, for articles with no
+   * clean photo: the thumbnail placed where the slanted frame never cuts it,
+   * with the scene extended around it. Takes precedence over `image` there.
+   */
+  slide?: string;
   href: string;
   /** The car under review, in normal case (used in page titles). */
   name: string;
@@ -309,10 +315,11 @@ export const ARTICLES: DriveArticle[] = [
       "full panoramic sunroof for ₱1.4 million. Is the",
       "2026 MG HS Hybrid Plus the crossover to beat?",
     ],
-    // The YouTube thumbnail, title art included, until a clean version (no
-    // text, like Episode 1's photo-best-in-class-clean.jpg) is supplied.
+    // No clean (text-free) photo yet, so the YouTube thumbnail is the main
+    // photo and `slide` fits it to the carousel without cutting the text.
     image: "/dg-drive/mg-hs/thumb-best-value-suv.jpg",
     thumb: "/dg-drive/mg-hs/thumb-best-value-suv.jpg",
+    slide: "/dg-drive/mg-hs/slide-best-value-suv.jpg",
     href: "/dg-drive/mg-hs-hybrid-plus",
     name: "2026 MG HS Hybrid Plus",
     keyFacts: [
@@ -391,7 +398,7 @@ export const COPYRIGHT = "© 2024 DG Drive. All rights reserved.";
 /** Anything the Browse carousel can show: a released article or a teaser. */
 export type CarouselItem = Pick<
   DriveArticle,
-  "id" | "title" | "subtitle" | "descriptionLines" | "image" | "thumb" | "href"
+  "id" | "title" | "subtitle" | "descriptionLines" | "image" | "thumb" | "href" | "slide"
 > & { comingSoon?: boolean };
 
 /**
