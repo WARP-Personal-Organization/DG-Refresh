@@ -1,11 +1,11 @@
 "use client";
 
-import { Check, Facebook, Link2, Twitter } from "lucide-react";
+import { Check, Facebook, Link2 } from "lucide-react";
 import { useState } from "react";
 
 const SITE = "https://www.dailyguardian.com.ph";
 
-export default function ShareButtons({ path, title }: { path: string; title: string }) {
+export default function ShareButtons({ path }: { path: string }) {
   const [copied, setCopied] = useState(false);
   const url = `${SITE}${path}`;
 
@@ -32,15 +32,6 @@ export default function ShareButtons({ path, title }: { path: string; title: str
         aria-label="Share on Facebook"
       >
         <Facebook size={17} />
-      </a>
-      <a
-        className={btn}
-        href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Share on X"
-      >
-        <Twitter size={17} />
       </a>
       <button type="button" className={btn} onClick={copy} aria-label="Copy link">
         {copied ? <Check size={17} /> : <Link2 size={17} />}

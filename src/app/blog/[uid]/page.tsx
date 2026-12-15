@@ -21,7 +21,6 @@ import {
   Facebook,
   Instagram,
   MessageCircle,
-  Twitter,
   User,
   Youtube,
 } from "lucide-react";
@@ -482,16 +481,6 @@ export default async function BlogPost({ params }: BlogPageProps) {
                 aria-label="Facebook"
               >
                 <Facebook
-                  size={18}
-                  className="text-gray-400 group-hover:text-[#1b1a1b]"
-                />
-              </Link>
-              <Link
-                href="https://x.com/dailyguardianph"
-                className="w-11 h-11 sm:w-9 sm:h-9 bg-gray-800 hover:bg-[#fcee16] rounded-lg flex items-center justify-center transition-colors duration-200 group"
-                aria-label="X (Twitter)"
-              >
-                <Twitter
                   size={18}
                   className="text-gray-400 group-hover:text-[#1b1a1b]"
                 />

@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Mail, MapPin, Twitter, Youtube } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Youtube } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -143,13 +143,6 @@ const Footer: React.FC = () => {
               aria-label="Facebook"
             >
               <Facebook size={18} className="text-gray-400 group-hover:text-background" />
-            </Link>
-            <Link
-              href="https://x.com/dailyguardianph"
-              className="w-9 h-9 bg-gray-800 hover:bg-accent rounded-lg flex items-center justify-center transition-colors duration-200 group"
-              aria-label="X (Twitter)"
-            >
-              <Twitter size={18} className="text-gray-400 group-hover:text-background" />
             </Link>
             <Link
               href="https://www.instagram.com/dailyguardianph"

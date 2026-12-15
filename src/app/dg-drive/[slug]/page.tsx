@@ -481,10 +481,7 @@ export default async function DGDriveArticlePage({ params }: Props) {
               <span className="text-[13px] font-extrabold tracking-widest uppercase">
                 Share this story
               </span>
-              <ShareButtons
-                path={article.href}
-                title={`${article.title} ${article.subtitle}`}
-              />
+              <ShareButtons path={article.href} />
             </div>
           </article>
 
@@ -499,10 +496,7 @@ export default async function DGDriveArticlePage({ params }: Props) {
                   Share
                 </p>
                 <div className="mt-3 [&_a]:border-white [&_a]:text-white [&_button]:border-white [&_button]:text-white">
-                  <ShareButtons
-                    path={article.href}
-                    title={`${article.title} ${article.subtitle}`}
-                  />
+                  <ShareButtons path={article.href} />
                 </div>
               </div>
 
