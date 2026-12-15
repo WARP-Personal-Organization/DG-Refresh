@@ -47,8 +47,14 @@ export type DriveArticle = {
   href: string;
   /** The car under review, in normal case (used in page titles). */
   name: string;
-  /** Quick facts shown in the article sidebar. */
+  /** Quick facts shown in the article sidebar and the spec card. */
   keyFacts: string[];
+  /** Transparent cut-out of the car, for the spec card. */
+  cutout: string;
+  /** Dealer credit with logos, shown after the article body. */
+  partner?: { text: string; logos: { src: string; alt: string; w: number; h: number }[] };
+  /** Short-form clips of the episode on social platforms. */
+  reels?: { platform: "Facebook" | "Instagram" | "TikTok"; href: string }[];
   /** Article page fields (placeholder until real content arrives). */
   category: string;
   author: string;
@@ -191,6 +197,14 @@ const MG_HS_BODY: ArticleBlock[] = [
     text: "Starting with the aesthetics, the Lunar Gray paint finish looks fantastic, though buyers can also choose from Black Pearl, White, or a stunning Diamond Red. The overall compact crossover silhouette yields a sporty vibe right out of the gate.",
   },
   {
+    type: "gallery",
+    images: [
+      { src: "/dg-drive/mg-hs/black-pearl.jpg", caption: "Black Pearl" },
+      { src: "/dg-drive/mg-hs/white-pearl.jpg", caption: "White Pearl" },
+      { src: "/dg-drive/mg-hs/dynamic-red.jpg", caption: "Dynamic Red" },
+    ],
+  },
+  {
     type: "p",
     text: "Where the design really shines is along the side profile. It sports a set of all-black wheels. If you pair those blacked-out rims with the Black Pearl paint option, you get a remarkably sleek, stealthy look. Moving to the rear, the full-width light bar provides great visual flair—a popular modern design trend—and the bodywork retains subtle “Brit Dynamic” badging to pay homage to MG’s British lineage. The rear end is capped off with a convenient power tailgate.",
   },
@@ -229,6 +243,7 @@ const MG_HS_BODY: ArticleBlock[] = [
     type: "p",
     text: "Underneath, the HS Hybrid Plus pairs a standard internal combustion engine with an electric motor. The hybrid powertrain seamlessly blends both power sources to optimize performance, range, and fuel economy—with MG claiming an impressive fuel efficiency figure of up to 21 km/L.",
   },
+  { type: "specs" },
   {
     type: "list",
     items: [
@@ -276,6 +291,7 @@ export const ARTICLES: DriveArticle[] = [
     href: "/dg-drive/best-in-class",
     name: SPOTLIGHT.name,
     keyFacts: SPOTLIGHT.features,
+    cutout: SPOTLIGHT.image,
     category: "Review",
     author: "DG Drive Team",
     date: "November 17, 2026",
@@ -294,10 +310,9 @@ export const ARTICLES: DriveArticle[] = [
       "full panoramic sunroof for ₱1.4 million. Is the",
       "2026 MG HS Hybrid Plus the crossover to beat?",
     ],
-    // Placeholder art until the episode's photos arrive. Same file for both
-    // keeps it from being cropped like a clean photo.
-    image: "/dg-drive/Iloilo_Diversion_Road_Light_Trails.png",
-    thumb: "/dg-drive/Iloilo_Diversion_Road_Light_Trails.png",
+    // Studio shot from MG (no title art), so it is treated as a clean photo.
+    image: "/dg-drive/mg-hs/hero-grey.jpg",
+    thumb: "/dg-drive/mg-hs/thumb-grey.jpg",
     href: "/dg-drive/mg-hs-hybrid-plus",
     name: "2026 MG HS Hybrid Plus",
     keyFacts: [
@@ -306,12 +321,29 @@ export const ARTICLES: DriveArticle[] = [
       "5 seats, power tailgate, panoramic sunroof",
       "₱1.4 million",
     ],
+    cutout: "/dg-drive/mg-hs/hs-cutout.png",
+    partner: {
+      text: "Test unit courtesy of MG Grand Canyon Iloilo",
+      logos: [
+        { src: "/dg-drive/mg-hs/logo-mg-iloilo-white.png", alt: "MG Iloilo", w: 639, h: 800 },
+        { src: "/dg-drive/mg-hs/logo-grand-canyon-30-black.png", alt: "Grand Canyon, 30 years", w: 753, h: 800 },
+      ],
+    },
+    reels: [
+      { platform: "Facebook", href: "https://www.facebook.com/share/r/1AD6XWd1op/" },
+      { platform: "Facebook", href: "https://www.facebook.com/share/v/1Dgb4Ce4WU/" },
+      { platform: "Instagram", href: "https://www.instagram.com/reel/Dg9XnVOymRx/" },
+      { platform: "Instagram", href: "https://www.instagram.com/reel/Dg9X5RmyPW0/" },
+      { platform: "TikTok", href: "https://vt.tiktok.com/ZSGyForAG/" },
+      { platform: "TikTok", href: "https://vt.tiktok.com/ZSGyYeRDc/" },
+    ],
     category: "Review",
     author: "DG Drive Team",
     date: "December 15, 2026",
     readTime: "5 min read",
     dek: "Stylish design, punchy hybrid performance and high-end features rarely seen at ₱1.4 million. We put the 2026 MG HS Hybrid Plus to the test.",
     body: MG_HS_BODY,
+    video: "https://youtu.be/fs0WXhxuH74",
   },
 ];
 
