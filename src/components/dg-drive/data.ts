@@ -302,17 +302,16 @@ export const ARTICLES: DriveArticle[] = [
   },
   {
     id: "mg-hs-hybrid-plus",
-    // Working title: no headline was supplied with the copy.
-    title: "HYBRID FOR LESS?",
+    title: "BEST VALUE SUV?",
     subtitle: "2026 MG HS HYBRID PLUS",
     descriptionLines: [
       "Punchy hybrid power, a roomy cabin and a",
       "full panoramic sunroof for ₱1.4 million. Is the",
       "2026 MG HS Hybrid Plus the crossover to beat?",
     ],
-    // Studio shot from MG (no title art), so it is treated as a clean photo.
+    // Clean studio shot from MG; the thumbnail is the YouTube one, with title art.
     image: "/dg-drive/mg-hs/hero-grey.jpg",
-    thumb: "/dg-drive/mg-hs/thumb-grey.jpg",
+    thumb: "/dg-drive/mg-hs/thumb-best-value-suv.jpg",
     href: "/dg-drive/mg-hs-hybrid-plus",
     name: "2026 MG HS Hybrid Plus",
     keyFacts: [
