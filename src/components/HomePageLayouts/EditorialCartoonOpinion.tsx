@@ -58,7 +58,7 @@ const Kicker: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const OpinionItem: React.FC<{ post: Post }> = ({ post }) => (
   <Link
     href={`/blog/${post.uid}`}
-    className="group flex gap-4 border-b border-white/10 py-5 first:pt-0 last:border-b-0"
+    className="group flex gap-4 border-b border-[#fbd203] py-5 first:pt-0 last:border-b-0"
   >
     <div className="min-w-0 flex-1">
       <h3 className="text-[1.05rem] font-playfair font-bold leading-snug text-white transition-colors group-hover:text-[#fbd203]">
@@ -107,7 +107,7 @@ export default function EditorialCartoonOpinion({
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.75fr_1.2fr] lg:gap-8">
           {/* LEFT — Editorial lead, text only */}
-          <div className="flex flex-col justify-center lg:border-r lg:border-white/15 lg:pr-8">
+          <div className="flex flex-col justify-center lg:border-r lg:border-[#fbd203] lg:pr-8">
             {lead ? (
               <>
                 <Link href={`/blog/${lead.uid}`} className="group block">
@@ -123,12 +123,12 @@ export default function EditorialCartoonOpinion({
                   <Meta date={formatDate(lead.data.published_date)} className="mt-3" />
                 </Link>
                 {earlierEditorials.length > 0 && (
-                  <div className="mt-8 border-t border-white/10">
+                  <div className="mt-8 border-t border-[#fbd203]">
                     {earlierEditorials.map((p) => (
                       <Link
                         key={p.id}
                         href={`/blog/${p.uid}`}
-                        className="group block border-b border-white/10 py-3"
+                        className="group block border-b border-[#fbd203] py-3"
                       >
                         <span className="block text-[15px] font-playfair font-bold leading-snug text-gray-100 transition-colors group-hover:text-[#fbd203]">
                           {p.data.title}
@@ -154,7 +154,7 @@ export default function EditorialCartoonOpinion({
           </div>
 
           {/* RIGHT — Opinion columns */}
-          <div className="lg:border-l lg:border-white/15 lg:pl-8">
+          <div className="lg:border-l lg:border-[#fbd203] lg:pl-8">
             <Kicker>Opinion</Kicker>
             {/* Editorial asked for paging here instead of "View All Opinion →",
                 so the latest columns can be stepped through in place. */}
