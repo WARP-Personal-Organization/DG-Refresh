@@ -6,9 +6,12 @@ import CartoonCard from "../CartoonCard";
 import SectionPager from "../SectionPager";
 import { chunk } from "../../../lib/chunk";
 
-// Columns shown per page in the Opinion rail — matches what the old
-// "View All Opinion →" link used to sit beneath.
-const OPINION_PER_PAGE = 4;
+// Columns shown per page in the Opinion rail. Three, not four, so the Opinion
+// column ends level with Editorial (featured + three earlier editorials) and
+// Cartoon (cartoon + thumbnail strip) instead of running far below them.
+const OPINION_PER_PAGE = 3;
+// Earlier editorials listed under the featured one.
+const EDITORIAL_LIST = 3;
 
 interface Props {
   editorialPosts: Post[];
@@ -31,19 +34,20 @@ const formatDate = (s: string) =>
 // Byline and date on one line, with the separator drawn only when there are two
 // values to separate — an unbylined column would otherwise lead with a stray
 // "·". Same shape as the Opinion cards on /opinion.
-const Meta: React.FC<{ author?: string; date: string; className: string }> = ({
+const Meta: React.FC<{ author?: string; date: string; className?: string }> = ({
   author,
   date,
-  className,
+  className = "",
 }) =>
   author || date ? (
-    <p className={className}>
-      {author}
+    <p className={`text-xs text-gray-500 font-open-sans ${className}`}>
+      {author && <span className="text-gray-400">{author}</span>}
       {author && date && <span className="mx-1.5">·</span>}
       {date}
     </p>
   ) : null;
 
+// Same heading style as the other homepage sections.
 const SectionHeading: React.FC<{ label: string }> = ({ label }) => (
   <div className="mb-6 pb-2 border-b-2 border-[#fbd203]">
     <h2 className="text-2xl lg:text-3xl font-playfair font-bold text-[#fbd203] uppercase tracking-widest">
@@ -52,14 +56,68 @@ const SectionHeading: React.FC<{ label: string }> = ({ label }) => (
   </div>
 );
 
+/**
+ * The lead item of a column: a 16:10 picture and a headline, styled the same
+ * in all three columns so their tops line up.
+ */
+const Featured: React.FC<{
+  post: Post;
+  kicker: string;
+  meta: React.ReactNode;
+  summary?: boolean;
+}> = ({ post, kicker, meta, summary }) => (
+  <Link href={`/blog/${post.uid}`} className="group block">
+    <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg bg-[#262526] ring-1 ring-white/5">
+      {post.data.featured_image?.url && (
+        <Image
+          src={post.data.featured_image.url}
+          alt={post.data.featured_image.alt || post.data.title}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 1024px) 100vw, 33vw"
+        />
+      )}
+      <span className="absolute left-3 top-3 rounded-sm bg-[#fbd203] px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-black font-roboto">
+        {kicker}
+      </span>
+    </div>
+    <h3 className="text-xl lg:text-[1.35rem] font-playfair font-bold leading-snug text-white transition-colors group-hover:text-[#fbd203]">
+      {post.data.title}
+    </h3>
+    {meta}
+    {summary && post.data.summary && (
+      <p className="mt-2 text-sm leading-relaxed text-gray-400 line-clamp-2 font-open-sans">
+        {post.data.summary}
+      </p>
+    )}
+  </Link>
+);
+
+/** A headline-only row under the featured item. */
+const ListItem: React.FC<{ post: Post; author?: string }> = ({ post, author }) => (
+  <Link
+    href={`/blog/${post.uid}`}
+    className="group flex gap-3 border-t border-white/10 py-3"
+  >
+    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#fbd203]/70 transition-colors group-hover:bg-[#fbd203]" aria-hidden />
+    <span className="min-w-0">
+      <span className="block text-[15px] font-playfair font-bold leading-snug text-gray-100 transition-colors group-hover:text-[#fbd203] line-clamp-2">
+        {post.data.title}
+      </span>
+      <Meta author={author} date={formatDate(post.data.published_date)} className="mt-1" />
+    </span>
+  </Link>
+);
+
 export default function EditorialCartoonOpinion({
   editorialPosts,
   cartoons,
   opinionPosts,
 }: Props) {
   const banner = editorialPosts[0];
+  const earlierEditorials = editorialPosts.slice(1, 1 + EDITORIAL_LIST);
   const opinionFeatured = opinionPosts[0];
-  // Everything after the featured column, not just the next four — the pager
+  // Everything after the featured column, not just the next page — the pager
   // below turns the remainder into pages rather than truncating it.
   const opinionRest = opinionPosts.slice(1);
 
@@ -67,37 +125,36 @@ export default function EditorialCartoonOpinion({
     return null;
 
   return (
-    <section className="bg-background py-12 border-t border-default">
+    <section className="bg-background py-14 border-t border-default">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* LEFT — Editorial banner */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-10">
+          {/* LEFT — Editorial */}
           <div>
             <SectionHeading label="Editorial" />
             {banner ? (
-              <Link href={`/blog/${banner.uid}`} className="block group">
-                {banner.data.featured_image?.url && (
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-lg mb-4">
-                    <Image
-                      src={banner.data.featured_image.url}
-                      alt={banner.data.featured_image.alt || banner.data.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 1024px) 100vw, 33vw"
+              <>
+                <Featured
+                  post={banner}
+                  kicker="The DG View"
+                  summary
+                  meta={
+                    <Meta
+                      date={formatDate(banner.data.published_date)}
+                      className="mt-2 uppercase tracking-wider"
                     />
+                  }
+                />
+                {earlierEditorials.length > 0 && (
+                  <div className="mt-6">
+                    <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500 font-roboto">
+                      Earlier editorials
+                    </p>
+                    {earlierEditorials.map((p) => (
+                      <ListItem key={p.id} post={p} />
+                    ))}
                   </div>
                 )}
-                <h3 className="text-2xl font-playfair font-bold text-accent leading-tight group-hover:text-accent/80 transition-colors">
-                  {banner.data.title}
-                </h3>
-                <p className="text-xs text-gray-400 mt-3 font-open-sans uppercase tracking-wider">
-                  {formatDate(banner.data.published_date)}
-                </p>
-                {banner.data.summary && (
-                  <p className="text-sm text-gray-300 mt-3 line-clamp-3 font-open-sans">
-                    {banner.data.summary}
-                  </p>
-                )}
-              </Link>
+              </>
             ) : (
               <div className="text-gray-500 text-sm">
                 No editorial available.
@@ -115,65 +172,38 @@ export default function EditorialCartoonOpinion({
             )}
           </div>
 
-          {/* RIGHT — Opinion list */}
+          {/* RIGHT — Opinion */}
           <div>
             <SectionHeading label="Opinion" />
-            <div className="space-y-5">
-              {opinionFeatured && (
-                <Link
-                  href={`/blog/${opinionFeatured.uid}`}
-                  className="block group"
-                >
-                  {opinionFeatured.data.featured_image?.url && (
-                    <div className="relative aspect-[16/10] overflow-hidden rounded mb-3">
-                      <Image
-                        src={opinionFeatured.data.featured_image.url}
-                        alt={
-                          opinionFeatured.data.featured_image.alt ||
-                          opinionFeatured.data.title
-                        }
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
-                        sizes="(max-width: 1024px) 100vw, 33vw"
-                      />
-                    </div>
-                  )}
-                  <h4 className="text-lg font-playfair font-bold text-white leading-snug group-hover:text-accent transition-colors">
-                    {opinionFeatured.data.title}
-                  </h4>
+            {opinionFeatured && (
+              <Featured
+                post={opinionFeatured}
+                kicker="Opinion"
+                meta={
                   <Meta
                     author={opinionFeatured.data.author}
                     date={formatDate(opinionFeatured.data.published_date)}
-                    className="text-xs text-gray-400 mt-1 font-open-sans"
+                    className="mt-2"
                   />
-                </Link>
-              )}
-              {/* Editorial asked for paging here instead of "View All Opinion →",
-                  so the latest columns can be stepped through in place rather
-                  than sending the reader to /opinion. */}
-              <SectionPager label="opinion columns">
-                {chunk(opinionRest, OPINION_PER_PAGE).map((group, i) => (
-                  <div key={i} className="space-y-3">
-                    {group.map((p) => (
-                      <Link
-                        key={p.id}
-                        href={`/blog/${p.uid}`}
-                        className="block group pt-3 border-t border-default"
-                      >
-                        <h4 className="text-sm font-playfair font-bold text-white leading-snug group-hover:text-accent transition-colors">
-                          {p.data.title}
-                        </h4>
-                        <Meta
-                          author={p.data.author}
-                          date={formatDate(p.data.published_date)}
-                          className="text-xs text-gray-500 mt-1 font-open-sans"
-                        />
-                      </Link>
-                    ))}
-                  </div>
-                ))}
-              </SectionPager>
-            </div>
+                }
+              />
+            )}
+            {/* Editorial asked for paging here instead of "View All Opinion →",
+                so the latest columns can be stepped through in place rather
+                than sending the reader to /opinion. */}
+            {opinionRest.length > 0 && (
+              <div className="mt-6">
+                <SectionPager label="opinion columns">
+                  {chunk(opinionRest, OPINION_PER_PAGE).map((group, i) => (
+                    <div key={i}>
+                      {group.map((p) => (
+                        <ListItem key={p.id} post={p} author={p.data.author} />
+                      ))}
+                    </div>
+                  ))}
+                </SectionPager>
+              </div>
+            )}
           </div>
         </div>
       </div>
