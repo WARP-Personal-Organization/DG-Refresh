@@ -107,7 +107,7 @@ export default function EditorialCartoonOpinion({
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.75fr_1.2fr] lg:gap-8">
           {/* LEFT — Editorial lead, text only */}
-          <div className="flex flex-col justify-center">
+          <div className="flex flex-col justify-center lg:border-r lg:border-white/15 lg:pr-8">
             {lead ? (
               <>
                 <Link href={`/blog/${lead.uid}`} className="group block">
