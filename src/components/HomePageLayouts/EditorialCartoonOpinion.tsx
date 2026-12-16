@@ -96,7 +96,7 @@ export default function EditorialCartoonOpinion({
   if (!lead && cartoons.length === 0 && opinionPosts.length === 0) return null;
 
   return (
-    <section className="bg-background py-14 border-t border-default">
+    <section className="bg-background py-14">
       <div className="max-w-7xl mx-auto px-4">
         {/* Same heading style as the other homepage sections. */}
         <div className="mb-8 pb-2 border-b-2 border-[#fbd203]">
