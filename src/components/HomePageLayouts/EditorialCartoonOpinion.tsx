@@ -93,13 +93,23 @@ const Featured: React.FC<{
   </Link>
 );
 
-/** A headline-only row under the featured item. */
+/** A row under the featured item: small picture, headline, byline. */
 const ListItem: React.FC<{ post: Post; author?: string }> = ({ post, author }) => (
   <Link
     href={`/blog/${post.uid}`}
     className="group flex gap-3 border-t border-white/10 py-3"
   >
-    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#fbd203]/70 transition-colors group-hover:bg-[#fbd203]" aria-hidden />
+    <span className="relative h-16 w-24 shrink-0 overflow-hidden rounded bg-[#262526] ring-1 ring-white/5">
+      {post.data.featured_image?.url && (
+        <Image
+          src={post.data.featured_image.url}
+          alt=""
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="96px"
+        />
+      )}
+    </span>
     <span className="min-w-0">
       <span className="block text-[15px] font-playfair font-bold leading-snug text-gray-100 transition-colors group-hover:text-[#fbd203] line-clamp-2">
         {post.data.title}
@@ -127,7 +137,7 @@ export default function EditorialCartoonOpinion({
   return (
     <section className="bg-background py-14 border-t border-default">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-10">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.5fr_1fr] lg:gap-10">
           {/* LEFT — Editorial */}
           <div>
             <SectionHeading label="Editorial" />

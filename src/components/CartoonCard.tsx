@@ -43,7 +43,7 @@ export default function CartoonCard({ cartoons }: { cartoons: Post[] }) {
               alt={c.data.featured_image.alt || c.data.title}
               fill
               className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
-              sizes="(max-width: 1024px) 100vw, 33vw"
+              sizes="(max-width: 1024px) 100vw, 45vw"
             />
           ) : (
             <span className="flex h-full items-center justify-center text-xs uppercase tracking-widest text-gray-400 font-roboto">
@@ -86,7 +86,7 @@ export default function CartoonCard({ cartoons }: { cartoons: Post[] }) {
           <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500 font-roboto">
             Recent cartoons
           </p>
-          <div className="grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-4 gap-2">
             {cartoons.map((t, i) => (
               <button
                 key={t.id}
@@ -94,7 +94,7 @@ export default function CartoonCard({ cartoons }: { cartoons: Post[] }) {
                 onClick={() => setIdx(i)}
                 aria-label={`Show cartoon: ${t.data.title}`}
                 aria-current={i === idx ? "true" : undefined}
-                className={`relative aspect-square overflow-hidden rounded bg-[#f4f0eb] transition-all ${
+                className={`relative aspect-[4/3] overflow-hidden rounded bg-[#f4f0eb] transition-all ${
                   i === idx
                     ? "ring-2 ring-[#fbd203]"
                     : "opacity-50 ring-1 ring-white/10 hover:opacity-100"
@@ -106,7 +106,7 @@ export default function CartoonCard({ cartoons }: { cartoons: Post[] }) {
                     alt=""
                     fill
                     className="object-cover"
-                    sizes="80px"
+                    sizes="160px"
                   />
                 )}
               </button>
