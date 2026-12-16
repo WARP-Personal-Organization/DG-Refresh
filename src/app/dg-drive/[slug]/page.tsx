@@ -10,8 +10,8 @@ import {
   getArticle,
   NEVER_MISS,
   SOCIALS,
-  SPOTLIGHT,
   type ArticleBlock,
+  type DriveArticle,
 } from "@/components/dg-drive/data";
 import { hasCleanPhoto } from "@/components/dg-drive/data";
 import { montserrat } from "@/components/dg-drive/font";
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
-  const title = `${titleCase(article.title)} ${article.subtitle.replace("ISUZU", "Isuzu")}`;
+  const title = `${titleCase(article.title)} ${article.name}`;
   return {
     title: `${title} | DG Drive`,
     description: article.dek,
@@ -88,7 +88,7 @@ function ZoomHint() {
   );
 }
 
-function SpecCard() {
+function SpecCard({ article }: { article: DriveArticle }) {
   return (
     <div className="relative overflow-hidden bg-black text-white">
       <div
@@ -101,18 +101,18 @@ function SpecCard() {
       <div className="relative grid items-center gap-4 p-6 sm:grid-cols-2">
         <div>
           <p className="inline-block bg-white px-4 py-1.5 text-[16px] font-semibold text-black">
-            {SPOTLIGHT.name}
+            {article.name}
           </p>
           <ul className="mt-4 list-disc space-y-1 pl-5 text-[14.5px] italic">
-            {SPOTLIGHT.features.map((f) => (
+            {article.keyFacts.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
         </div>
         <Reveal variant="drive" className="relative aspect-[3/2]">
           <Image
-            src={SPOTLIGHT.image}
-            alt={SPOTLIGHT.name}
+            src={article.cutout}
+            alt={article.name}
             fill
             sizes="(min-width: 640px) 360px, 90vw"
             className="object-contain"
@@ -123,7 +123,15 @@ function SpecCard() {
   );
 }
 
-function Block({ block, index }: { block: ArticleBlock; index: number }) {
+function Block({
+  block,
+  index,
+  article,
+}: {
+  block: ArticleBlock;
+  index: number;
+  article: DriveArticle;
+}) {
   switch (block.type) {
     case "p":
       return index === 0 ? (
@@ -281,7 +289,7 @@ function Block({ block, index }: { block: ArticleBlock; index: number }) {
       return (
         <Reveal>
           <div className="mt-8">
-            <SpecCard />
+            <SpecCard article={article} />
           </div>
         </Reveal>
       );
@@ -416,17 +424,64 @@ export default async function DGDriveArticlePage({ params }: Props) {
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 lg:grid-cols-[minmax(0,1fr)_300px]">
           <article id="dgd-article" className="max-w-[720px]">
             {article.body.map((block, i) => (
-              <Block key={i} block={block} index={i} />
+              <Block key={i} block={block} index={i} article={article} />
             ))}
+
+            {article.reels && article.reels.length > 0 && (
+              <Reveal>
+                <div className="mt-12">
+                  <p
+                    className="inline-block px-3 py-1 text-[13px] font-extrabold tracking-wider text-black uppercase"
+                    style={{ backgroundColor: DG_YELLOW }}
+                  >
+                    Watch the reels
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {article.reels.map((r, i) => {
+                      const n = article.reels!.filter((x, j) => x.platform === r.platform && j <= i).length;
+                      return (
+                        <a
+                          key={r.href}
+                          href={r.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 border-[3px] border-black bg-white px-4 py-2 text-[14px] font-bold transition-colors duration-200 hover:bg-black hover:text-white"
+                        >
+                          <Play size={14} className="fill-current" />
+                          {r.platform} reel {n}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </Reveal>
+            )}
+
+            {article.partner && (
+              <Reveal>
+                <div className="mt-12 flex flex-col items-center gap-5 bg-black px-6 py-7 text-white sm:flex-row sm:justify-between">
+                  <p className="text-[15px] font-semibold">{article.partner.text}</p>
+                  <div className="flex items-center gap-6">
+                    {article.partner.logos.map((l) => (
+                      <Image
+                        key={l.src}
+                        src={l.src}
+                        alt={l.alt}
+                        width={l.w}
+                        height={l.h}
+                        className="h-16 w-auto"
+                      />
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            )}
 
             <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-black pt-6">
               <span className="text-[13px] font-extrabold tracking-widest uppercase">
                 Share this story
               </span>
-              <ShareButtons
-                path={article.href}
-                title={`${article.title} ${article.subtitle}`}
-              />
+              <ShareButtons path={article.href} />
             </div>
           </article>
 
@@ -441,19 +496,16 @@ export default async function DGDriveArticlePage({ params }: Props) {
                   Share
                 </p>
                 <div className="mt-3 [&_a]:border-white [&_a]:text-white [&_button]:border-white [&_button]:text-white">
-                  <ShareButtons
-                    path={article.href}
-                    title={`${article.title} ${article.subtitle}`}
-                  />
+                  <ShareButtons path={article.href} />
                 </div>
               </div>
 
               <div className="border-[3px] border-black bg-white p-5">
                 <p className="inline-block bg-black px-3 py-1 text-[13px] font-semibold text-white">
-                  {SPOTLIGHT.name}
+                  {article.name}
                 </p>
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-[14px] italic">
-                  {SPOTLIGHT.features.map((f) => (
+                  {article.keyFacts.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
