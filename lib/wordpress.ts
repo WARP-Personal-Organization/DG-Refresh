@@ -110,26 +110,44 @@ function rewriteMediaUrl(url: string | null | undefined): string | null {
   return url.replace("https://dailyguardian.com.ph/", "https://old.dailyguardian.com.ph/");
 }
 
+// Named entities WordPress (and editors pasting from Word) actually emit.
+// Numeric ones (&#8211; &#215; &#x2013;) are decoded generally below.
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+  hellip: "…", ndash: "–", mdash: "—", minus: "−",
+  lsquo: "‘", rsquo: "’", sbquo: "‚",
+  ldquo: "“", rdquo: "”", bdquo: "„",
+  laquo: "«", raquo: "»", bull: "•", middot: "·",
+  times: "×", divide: "÷", deg: "°", plusmn: "±",
+  copy: "©", reg: "®", trade: "™", euro: "€",
+  pound: "£", yen: "¥", cent: "¢", sect: "§", para: "¶",
+  frac12: "½", frac14: "¼", frac34: "¾",
+  aacute: "á", eacute: "é", iacute: "í", oacute: "ó", uacute: "ú",
+  Aacute: "Á", Eacute: "É", Iacute: "Í", Oacute: "Ó", Uacute: "Ú",
+  ntilde: "ñ", Ntilde: "Ñ", uuml: "ü", Uuml: "Ü",
+  ouml: "ö", euml: "ë", iuml: "ï", auml: "ä",
+};
+
+/**
+ * Decode HTML entities in one pass, so "&amp;#8211;" becomes "&#8211;" rather
+ * than being decoded twice. Unknown names are left as written. The old
+ * hand-picked list missed most numeric entities, so titles and excerpts showed
+ * "&#8211;" and "3&#215;3" on the homepage and in search.
+ */
+export function decodeEntities(s: string): string {
+  return s.replace(/&(#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi, (match, code: string) => {
+    if (code[0] === "#") {
+      const hex = code[1] === "x" || code[1] === "X";
+      const n = hex ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+      return Number.isFinite(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : match;
+    }
+    return NAMED_ENTITIES[code] ?? match;
+  });
+}
+
 export function stripHtml(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&#038;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&hellip;/g, "…")
-    .replace(/&#8230;/g, "…")
-    .replace(/&#8220;/g, "\u201C")
-    .replace(/&#8221;/g, "\u201D")
-    .replace(/&#8217;/g, "\u2019")
-    .replace(/&#8216;/g, "\u2018")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&rsquo;/g, "\u2019")
-    .replace(/&ldquo;/g, "\u201C")
-    .replace(/&rdquo;/g, "\u201D")
-    .replace(/&ndash;/g, "\u2013")
-    .replace(/&mdash;/g, "\u2014")
-    .replace(/\s*\[\u2026\]\s*$/, "")
+  return decodeEntities(html.replace(/<[^>]*>/g, ""))
+    .replace(/\s*\[…\]\s*$/, "")
     .trim();
 }
 
