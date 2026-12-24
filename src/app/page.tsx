@@ -96,7 +96,8 @@ export default async function Home() {
         () => getChannelVideos("@dailyguardian782").catch(() => FALLBACK_VIDEOS),
         () => getTodaysPaper().catch(() => null),
         () => getSupplement().catch(() => null),
-        () => getPostsByCategorySlugs(["cartoon"], 5),
+        // 8: the homepage cartoon strip shows two rows of four thumbnails.
+        () => getPostsByCategorySlugs(["cartoon"], 8),
         () => getPaperEditions(30).catch(() => []),
         () => getSupplementEditions(10).catch(() => []),
       ],

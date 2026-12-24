@@ -162,11 +162,11 @@ const MainContent: React.FC<MainContentProps> = ({
                 </p>
               )}
 
-              <h2 className="relative text-3xl lg:text-4xl font-playfair font-bold text-accent leading-tight max-w-2xl break-words text-center mx-auto group-hover:text-accent/80 transition-colors duration-300">
+              <h2 className="relative pb-3 text-3xl lg:text-4xl font-playfair font-bold text-accent leading-tight max-w-2xl break-words text-center mx-auto group-hover:text-accent/80 transition-colors duration-300">
                 {featuredPost.data.title}
 
                 <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-px bg-accent group-hover:w-full transition-all duration-500 ease-out"></span>
-                <span className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-px bg-accent/40 group-hover:w-3/4 transition-all duration-700 delay-100 ease-out"></span>
+                <span className="absolute bottom-[5px] left-1/2 transform -translate-x-1/2 w-0 h-px bg-accent/40 group-hover:w-3/4 transition-all duration-700 delay-100 ease-out"></span>
               </h2>
             </Link>
           </article>
